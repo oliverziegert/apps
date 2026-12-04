@@ -103,9 +103,9 @@ services:
         read_only: false
     healthcheck:
       interval: 10s
-      retries: 30
+      retries: 5
       start_period: 300s
-      test: "curl --silent --output /dev/null --show-error --fail http://127.0.0.1:8000/"
+      test: "curl -fs -S -L --max-time 2 http://localhost:8000"
       timeout: 5s
     environment:
       TZ: Europe/Berlin
@@ -119,6 +119,7 @@ services:
       PAPERLESS_DBUSER: "${POSTGRES_USER}"
       PAPERLESS_DBPASS: "${POSTGRES_PASSWORD}"
       PAPERLESS_URL: "${PAPERLESS_URL}"
+      PAPERLESS_ALLOWED_HOSTS: "${PAPERLESS_ALLOWED_HOSTS}"
       PAPERLESS_ALLAUTH_TRUSTED_PROXY_COUNT: '1'
       PAPERLESS_OCR_LANGUAGE: deu+eng
       PAPERLESS_ARCHIVE_FILE_GENERATION: auto
