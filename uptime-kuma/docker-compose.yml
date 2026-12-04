@@ -1,7 +1,7 @@
 name: uptime-kuma
 services:
   uptime-kuma:
-    image: louislam/uptime-kuma:2.5.6
+    image: louislam/uptime-kuma:2.5.13
     pull_policy: missing
     restart: unless-stopped
     volumes:
@@ -12,7 +12,7 @@ services:
       - uptime-kuma
       - reverse-proxy
   signal-cli-rest-api:
-    image: bbernhard/signal-cli-rest-api:0.101
+    image: bbernhard/signal-cli-rest-api:0.102
     pull_policy: missing
     restart: unless-stopped
     environment:
